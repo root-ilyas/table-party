@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Starters — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">Story Starters</span>
+  </div>
+
+  <h1 class="title">Story Starters</h1>
+  <p class="deck-sub">Reveal a line. First player continues the story out loud in one sentence, then the next player, and so on around the table.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="reveal-card" id="revealCard">
+    <div class="reveal-eyebrow">the opening line</div>
+    <div class="reveal-word" id="revealWord" style="font-size:22px; font-style:italic;">Tap "New Starter" to begin</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="nextBtn">New Starter</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/storystarters.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let difficulty = "easy";
+  let deck = null;
+
+  function rebuildDeck(){
+    deck = createDeck(STORYSTARTERS_DATA[difficulty]);
+    document.getElementById('poolNote').textContent = `${STORYSTARTERS_DATA[difficulty].length} openers in this pool`;
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    document.getElementById('revealWord').style.fontStyle = 'normal';
+    document.getElementById('revealWord').style.fontSize = '';
+    document.getElementById('revealWord').textContent = deck.next();
+  });
+
+  rebuildDeck();
+</script>
+</body>
+</html>

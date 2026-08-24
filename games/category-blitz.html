@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category Blitz — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">Category Blitz</span>
+  </div>
+
+  <h1 class="title">Category Blitz</h1>
+  <p class="deck-sub">Go around the table naming items in the category. Repeat, hesitate, or blank once time's up and you're out.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="reveal-card" id="revealCard">
+    <div class="reveal-eyebrow">category</div>
+    <div class="reveal-word" id="revealWord">Tap "New Category" to begin</div>
+  </div>
+
+  <div class="timer-bar-track"><div class="timer-bar-fill" id="barFill"></div></div>
+  <div class="timer-display" id="timerNum">30</div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="nextBtn">New Category</button>
+  </div>
+  <div class="btn-row" style="margin-top:10px;">
+    <button class="btn btn-ghost" id="startTimerBtn">Start Timer</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/categoryblitz.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let difficulty = "easy";
+  let deck = null;
+
+  function rebuildDeck(){
+    deck = createDeck(CATEGORYBLITZ_DATA[difficulty]);
+    document.getElementById('poolNote').textContent = `${CATEGORYBLITZ_DATA[difficulty].length} categories in this pool`;
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    document.getElementById('revealWord').textContent = deck.next();
+    timer.reset();
+    document.getElementById('startTimerBtn').textContent = 'Start Timer';
+  });
+
+  const timer = createTimer({
+    seconds: 30,
+    displayEl: document.getElementById('timerNum'),
+    barEl: document.getElementById('barFill')
+  });
+
+  document.getElementById('startTimerBtn').addEventListener('click', function(){
+    if(timer.isRunning()){
+      timer.stop();
+      this.textContent = 'Start Timer';
+    } else {
+      timer.start();
+      this.textContent = 'Stop Timer';
+    }
+  });
+
+  rebuildDeck();
+</script>
+</body>
+</html>

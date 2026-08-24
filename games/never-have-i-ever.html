@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Never Have I Ever — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">Never Have I Ever</span>
+  </div>
+
+  <h1 class="title">Never Have I Ever</h1>
+  <p class="deck-sub">Read it out loud. Everyone holds up 5 fingers, put one down if you've done it. Last one with fingers up wins the round.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="reveal-card" id="revealCard">
+    <div class="reveal-eyebrow">round</div>
+    <div class="reveal-word" id="revealWord" style="font-size:22px;">Tap "Next" to begin</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="nextBtn">Next Prompt</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/nhie.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let difficulty = "easy";
+  let deck = null;
+
+  function rebuildDeck(){
+    deck = createDeck(NHIE_DATA[difficulty]);
+    document.getElementById('poolNote').textContent = `${NHIE_DATA[difficulty].length} prompts in this pool`;
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    document.getElementById('revealWord').textContent = deck.next();
+  });
+
+  rebuildDeck();
+</script>
+</body>
+</html>

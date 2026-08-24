@@ -1,0 +1,53 @@
+const NHIE_DATA = {
+  easy: [
+    "Never have I ever fallen asleep in class or a meeting",
+    "Never have I ever forgotten someone's name right after meeting them",
+    "Never have I ever laughed so hard I cried",
+    "Never have I ever sung in the shower",
+    "Never have I ever tripped in public",
+    "Never have I ever eaten food off the floor",
+    "Never have I ever pretended to be busy to avoid someone",
+    "Never have I ever cried during a movie",
+    "Never have I ever talked to myself out loud",
+    "Never have I ever forgotten my own phone number",
+    "Never have I ever taken a selfie for over 5 minutes trying to get it right",
+    "Never have I ever walked into a glass door",
+    "Never have I ever gone outside with mismatched socks",
+    "Never have I ever pretended to know a song I didn't",
+    "Never have I ever accidentally liked an old photo while stalking someone's profile"
+  ],
+  medium: [
+    "Never have I ever ghosted someone",
+    "Never have I ever pretended to be sick to skip work or school",
+    "Never have I ever stalked an ex on social media",
+    "Never have I ever lied about my age",
+    "Never have I ever sent a text to the wrong person",
+    "Never have I ever cheated on a test",
+    "Never have I ever pretended to like a gift I hated",
+    "Never have I ever eavesdropped on a conversation",
+    "Never have I ever broken something and blamed someone else",
+    "Never have I ever gone through someone else's phone without asking",
+    "Never have I ever told a white lie to get out of plans",
+    "Never have I ever had a crush on a friend's sibling",
+    "Never have I ever pretended to be someone else online",
+    "Never have I ever left a group chat without telling anyone why",
+    "Never have I ever forgotten an important date (birthday/anniversary)"
+  ],
+  hard: [
+    "Never have I ever kept a secret that could hurt someone if revealed",
+    "Never have I ever regretted a decision that changed the course of my life",
+    "Never have I ever let someone take the blame for something I did",
+    "Never have I ever pretended to be okay when I really wasn't",
+    "Never have I ever judged someone unfairly and never told them",
+    "Never have I ever avoided confronting someone I was angry at",
+    "Never have I ever said something I couldn't take back",
+    "Never have I ever stayed in a situation longer than I should have out of fear",
+    "Never have I ever compared myself negatively to a sibling or close friend",
+    "Never have I ever hidden how I really felt about a big life decision",
+    "Never have I ever let jealousy affect how I treated someone",
+    "Never have I ever avoided an apology I knew I owed",
+    "Never have I ever felt relief after bad news for someone else",
+    "Never have I ever pretended not to care about something that hurt me deeply",
+    "Never have I ever made a promise I knew I might not keep"
+  ]
+};

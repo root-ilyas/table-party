@@ -1,0 +1,53 @@
+const WYR_DATA = {
+  easy: [
+    ["always have to sing instead of talk","always have to whisper everything"],
+    ["have hands as feet","have feet as hands"],
+    ["live in a treehouse","live in a submarine"],
+    ["only eat sweet food forever","only eat salty food forever"],
+    ["be able to fly","be able to turn invisible"],
+    ["have a pet dragon","have a pet unicorn"],
+    ["always be 10 minutes late","always be 20 minutes early"],
+    ["never use a phone again","never watch TV again"],
+    ["be the funniest person in the room","be the smartest person in the room"],
+    ["have unlimited pizza","have unlimited ice cream"],
+    ["live without music","live without movies"],
+    ["always win at board games","always win at sports"],
+    ["talk to animals","speak every human language"],
+    ["have super strength","have super speed"],
+    ["live in summer forever","live in winter forever"]
+  ],
+  medium: [
+    ["know how you'll die","know when you'll die"],
+    ["be famous but broke","be rich but unknown"],
+    ["relive your favorite year","skip to your favorite future year"],
+    ["have the ability to time travel to the past only","time travel to the future only"],
+    ["lose all your memories every year","never be able to make new ones"],
+    ["always know when someone's lying","always be able to get away with lying"],
+    ["live a long boring life","live a short exciting life"],
+    ["give up your phone for a year","give up junk food for a year"],
+    ["be able to undo one decision","be able to see one future event"],
+    ["have everyone know your biggest secret","never be able to share anything with anyone"],
+    ["be the best in the world at something no one cares about","be average at something everyone admires"],
+    ["always have to say what you're thinking","never speak again"],
+    ["have unlimited money but no free time","unlimited free time but no money"],
+    ["be able to read minds","be able to control emotions"],
+    ["have a rewind button","have a pause button on life"]
+  ],
+  hard: [
+    ["find out an uncomfortable truth about someone you love","keep them thinking a comfortable lie forever"],
+    ["make a decision that saves many strangers but hurts someone close to you","stay neutral and let fate decide"],
+    ["know exactly what everyone really thinks of you","never know and stay blissfully unaware"],
+    ["have to publicly admit your biggest failure","privately carry it forever"],
+    ["give up a personal dream for family duty","pursue the dream and disappoint family"],
+    ["forgive someone who never apologizes","get the apology but lose the relationship anyway"],
+    ["have power but lose people's trust","have trust but never any real power"],
+    ["always tell hard truths that hurt people","tell comfortable lies that protect them"],
+    ["be right and alone","be wrong and surrounded by people"],
+    ["carry a secret that protects someone","carry a secret that could destroy them if kept"],
+    ["choose who gets remembered in history and who's forgotten","have no say and let chance decide"],
+    ["sacrifice your own comfort for a cause you believe in","stay comfortable and watch the cause fail"],
+    ["know your legacy will be misunderstood after you're gone","be forgotten completely"],
+    ["have influence over one generation","have no influence but total peace"],
+    ["expose a corruption that ruins many careers, including a friend's","stay silent and let it continue"]
+  ]
+};

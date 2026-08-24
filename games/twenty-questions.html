@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20 Questions — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">20 Questions</span>
+  </div>
+
+  <h1 class="title">20 Questions</h1>
+  <p class="deck-sub">One person taps reveal and keeps the phone. Everyone else asks yes/no questions to guess it. Track questions asked out loud — you get 20.</p>
+
+  <div class="field-label">Category</div>
+  <div class="pillbar" id="catBar">
+    <button class="pill active" data-cat="mixed">Mixed</button>
+    <button class="pill" data-cat="object">Object</button>
+    <button class="pill" data-cat="animal">Animal</button>
+    <button class="pill" data-cat="food">Food</button>
+    <button class="pill" data-cat="place">Place</button>
+    <button class="pill" data-cat="person_type">Person</button>
+    <button class="pill" data-cat="fictional_character">Fictional Character</button>
+  </div>
+
+  <div class="hidden-card" id="hiddenCard">
+    Tap to reveal — only the keeper should look, everyone else asks questions
+  </div>
+
+  <div class="reveal-card" id="revealCard" style="display:none;">
+    <div class="reveal-eyebrow" id="revealCat">category</div>
+    <div class="reveal-word" id="revealWord">word</div>
+    <div class="reveal-sub">Keep this hidden. Answer only yes or no.</div>
+  </div>
+
+  <div class="badge-row">
+    <span class="badge">Questions used: <span id="qCount">0</span> / 20</span>
+  </div>
+  <div class="btn-row" style="justify-content:center; margin-bottom:8px;">
+    <button class="btn btn-ghost" id="minusBtn">− Question</button>
+    <button class="btn btn-ghost" id="plusBtn">+ Question</button>
+  </div>
+
+  <div class="btn-row" style="margin-top:16px;">
+    <button class="btn btn-primary btn-block" id="nextBtn">New Round</button>
+  </div>
+  <div class="btn-row" style="margin-top:10px;">
+    <button class="btn btn-ghost" id="hideBtn">Hide Word</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/twentyq.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let category = "mixed";
+  let deck = null;
+  let qCount = 0;
+
+  function poolFor(cat){
+    if(cat === "mixed"){
+      const all = [];
+      Object.keys(TWENTYQ_DATA).forEach(k => TWENTYQ_DATA[k].forEach(w => all.push({word:w, cat:k})));
+      return all;
+    }
+    return TWENTYQ_DATA[cat].map(w => ({word:w, cat}));
+  }
+
+  function rebuildDeck(){
+    const pool = poolFor(category);
+    deck = createDeck(pool);
+    document.getElementById('poolNote').textContent = `${pool.length} entries in this pool — reshuffles once all are used`;
+  }
+
+  wirePillbar(document.getElementById('catBar'), 'cat', v => { category = v; rebuildDeck(); }, 'mixed');
+
+  const hiddenCard = document.getElementById('hiddenCard');
+  const revealCard = document.getElementById('revealCard');
+  const qCountEl = document.getElementById('qCount');
+
+  function showWord(){
+    const entry = deck.next();
+    document.getElementById('revealCat').textContent = entry.cat.replace('_',' ');
+    document.getElementById('revealWord').textContent = entry.word;
+    hiddenCard.style.display = 'none';
+    revealCard.style.display = 'flex';
+    qCount = 0;
+    qCountEl.textContent = qCount;
+  }
+
+  function hideWord(){
+    hiddenCard.style.display = 'block';
+    revealCard.style.display = 'none';
+  }
+
+  hiddenCard.addEventListener('click', showWord);
+  document.getElementById('nextBtn').addEventListener('click', showWord);
+  document.getElementById('hideBtn').addEventListener('click', hideWord);
+
+  document.getElementById('plusBtn').addEventListener('click', () => {
+    if(qCount < 20){ qCount++; qCountEl.textContent = qCount; }
+  });
+  document.getElementById('minusBtn').addEventListener('click', () => {
+    if(qCount > 0){ qCount--; qCountEl.textContent = qCount; }
+  });
+
+  rebuildDeck();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+const STORYSTARTERS_DATA = {
+  easy: [
+    "The door creaked open, and nobody was there.",
+    "It was raining coins from the sky.",
+    "The dog started talking during dinner.",
+    "I woke up and my room was upside down.",
+    "The last slice of pizza disappeared on its own.",
+    "A stranger left a mysterious box on the doorstep.",
+    "The school bus took a turn nobody recognized.",
+    "My reflection waved at me first.",
+    "The power went out right as the doorbell rang.",
+    "Grandma's cat started giving directions.",
+    "The birthday cake had a note baked inside it.",
+    "Everyone in town forgot how to whisper.",
+    "The elevator stopped between floors that don't exist.",
+    "My shadow started walking a different direction.",
+    "The new kid at school could read minds, badly."
+  ],
+  medium: [
+    "The letter was addressed to me, but postmarked fifty years ago.",
+    "Nobody noticed the town had no mirrors until that morning.",
+    "The GPS kept insisting we take a road that wasn't on any map.",
+    "She recognized the stranger's handwriting immediately.",
+    "The photograph showed the same street, but nobody could explain the difference.",
+    "Every clock in the house stopped at the exact same second.",
+    "The old radio picked up a broadcast from a station that closed decades ago.",
+    "He found his own name on a list he wasn't supposed to see.",
+    "The recipe called for an ingredient nobody in the family remembered buying.",
+    "The keys fit a door that hadn't existed the day before.",
+    "Their new neighbor never left footprints in the snow.",
+    "The library book was overdue by exactly one hundred years.",
+    "The voicemail was from a number disconnected years ago.",
+    "The map in the attic marked a house that was theirs, but wasn't built yet.",
+    "The security footage showed the room empty, but the chair was still warm."
+  ],
+  hard: [
+    "The court records showed the trial happened, but nobody could recall a single witness.",
+    "The treaty was signed by two nations that, on paper, had never met.",
+    "The inheritance came with a condition nobody was allowed to read aloud.",
+    "The whistleblower's evidence vanished the moment the committee agreed to review it.",
+    "The village had two founding stories, and both were technically true.",
+    "The negotiation collapsed over a single word in a language no one present spoke fluently.",
+    "The last entry in the captain's log was written in someone else's hand.",
+    "The archive had a file for every year except the one everyone wanted to forget.",
+    "The confession was recorded, but the voice matched no one in the building.",
+    "The embassy reported the ambassador missing three days before he arrived.",
+    "The will named an heir who had been legally dead for a decade.",
+    "The peace accord required both sides to agree that nothing had happened.",
+    "The forensic report and the eyewitness account described two different rooms.",
+    "The company's founding documents listed a partner nobody in the family recognized.",
+    "The classified memo was addressed to a department that, records showed, never existed."
+  ]
+};

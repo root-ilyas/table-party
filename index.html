@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table Party — Games for one table, any group size</title>
+<meta name="description" content="10 party games in one static site. Big word banks so nothing repeats. Play on one shared phone.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>Table <span class="accent">Party</span></h1>
+    <p>Just Some Random Games.</p>
+  </div>
+
+  <div class="section-label">Choose a game</div>
+  <div class="game-grid" id="gameGrid"></div>
+
+  <div class="footer-note">Built for the table, not the screen. No accounts, no ads, no internet needed after load.</div>
+</div>
+
+<script src="js/games.js"></script>
+<script>
+  const grid = document.getElementById('gameGrid');
+  GAMES.forEach((g, i) => {
+    const card = document.createElement('a');
+    card.className = 'game-card';
+    card.href = `games/${g.slug}.html`;
+    card.innerHTML = `
+      <div class="swatch" style="background:${g.color}"></div>
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <h3>${g.title}</h3>
+      <p>${g.desc}</p>
+      <div class="meta">${g.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>

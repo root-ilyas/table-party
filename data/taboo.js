@@ -1,0 +1,53 @@
+const TABOO_DATA = {
+  easy: [
+    {word:"Birthday", banned:["cake","party","candles","gift","age"]},
+    {word:"Beach", banned:["sand","ocean","sun","swim","waves"]},
+    {word:"School", banned:["teacher","student","class","homework","book"]},
+    {word:"Rain", banned:["water","umbrella","cloud","wet","storm"]},
+    {word:"Doctor", banned:["hospital","sick","medicine","nurse","patient"]},
+    {word:"Pizza", banned:["cheese","slice","dough","topping","Italian"]},
+    {word:"Winter", banned:["cold","snow","ice","coat","freeze"]},
+    {word:"Football", banned:["ball","goal","team","field","kick"]},
+    {word:"Airplane", banned:["fly","sky","pilot","wings","airport"]},
+    {word:"Bedroom", banned:["sleep","bed","pillow","blanket","house"]},
+    {word:"Ocean", banned:["water","fish","wave","sea","salt"]},
+    {word:"Camera", banned:["photo","picture","lens","click","phone"]},
+    {word:"Library", banned:["book","quiet","shelf","read","borrow"]},
+    {word:"Garden", banned:["flower","plant","grow","soil","water"]},
+    {word:"Kitchen", banned:["cook","food","stove","recipe","house"]}
+  ],
+  medium: [
+    {word:"Interview", banned:["job","question","resume","candidate","hire"]},
+    {word:"Deadline", banned:["time","due","work","late","finish"]},
+    {word:"Negotiation", banned:["deal","agree","price","offer","business"]},
+    {word:"Passport", banned:["travel","country","border","visa","identity"]},
+    {word:"Marathon", banned:["run","race","distance","finish line","miles"]},
+    {word:"Recipe", banned:["cook","ingredients","food","instructions","kitchen"]},
+    {word:"Subscription", banned:["monthly","pay","service","cancel","renew"]},
+    {word:"Rumor", banned:["gossip","secret","tell","spread","truth"]},
+    {word:"Vaccine", banned:["shot","needle","medicine","disease","doctor"]},
+    {word:"Password", banned:["login","account","secret","secure","code"]},
+    {word:"Traffic", banned:["car","road","jam","light","drive"]},
+    {word:"Apology", banned:["sorry","forgive","mistake","wrong","regret"]},
+    {word:"Investment", banned:["money","stock","return","risk","fund"]},
+    {word:"Anniversary", banned:["celebrate","married","year","date","couple"]},
+    {word:"Résumé", banned:["job","experience","skills","work","apply"]}
+  ],
+  hard: [
+    {word:"Bureaucracy", banned:["government","paperwork","slow","office","rules"]},
+    {word:"Nostalgia", banned:["memory","past","remember","old","feeling"]},
+    {word:"Loophole", banned:["law","rule","exception","legal","gap"]},
+    {word:"Sabotage", banned:["ruin","secret","damage","plan","undermine"]},
+    {word:"Recession", banned:["economy","money","jobs","market","decline"]},
+    {word:"Hypocrisy", banned:["contradiction","say","do","fake","lie"]},
+    {word:"Ultimatum", banned:["choice","threat","demand","final","condition"]},
+    {word:"Diplomacy", banned:["country","talk","peace","negotiate","politics"]},
+    {word:"Inflation", banned:["price","money","economy","rise","cost"]},
+    {word:"Censorship", banned:["ban","speech","control","media","block"]},
+    {word:"Paradox", banned:["contradiction","logic","impossible","strange","true"]},
+    {word:"Whistleblower", banned:["secret","expose","report","leak","truth"]},
+    {word:"Monopoly", banned:["business","control","market","company","competition"]},
+    {word:"Propaganda", banned:["media","message","government","influence","spread"]},
+    {word:"Consensus", banned:["agree","group","decision","opinion","together"]}
+  ]
+};

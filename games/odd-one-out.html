@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odd One Out — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">Odd One Out</span>
+  </div>
+
+  <h1 class="title">Odd One Out</h1>
+  <p class="deck-sub">Set the player count. Pass the phone around — everyone taps once to see their word privately. One person's word is close, but different. Talk about your word without saying it, then vote out the imposter.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="field-label">Players</div>
+  <div class="pillbar" id="playerBar">
+    <button class="pill" data-players="3">3</button>
+    <button class="pill active" data-players="4">4</button>
+    <button class="pill" data-players="5">5</button>
+    <button class="pill" data-players="6">6</button>
+    <button class="pill" data-players="7">7</button>
+    <button class="pill" data-players="8">8</button>
+  </div>
+
+  <div class="panel" style="margin-bottom:22px;">
+    <div class="field-label" style="margin-bottom:14px;">Pass the phone in order</div>
+    <div id="turnStatus" class="mono" style="font-size:13px; color:var(--muted); margin-bottom:16px;">Player 1 of 4 — tap to see your word</div>
+
+    <div class="hidden-card" id="hiddenCard" style="margin-bottom:0;">
+      Tap to see your word privately
+    </div>
+
+    <div class="reveal-card" id="revealCard" style="display:none; margin-bottom:0;">
+      <div class="reveal-eyebrow">your word</div>
+      <div class="reveal-word" id="revealWord">word</div>
+      <div class="reveal-sub">Memorize it, then tap Done — don't say it out loud</div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="doneBtn" style="margin-top:16px; display:none;">Done — Next Player</button>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="newRoundBtn">New Round</button>
+  </div>
+
+  <div class="footer-note">
+    After everyone's seen their word: talk about it in vague terms, then vote out whoever seems off. The odd one out doesn't know they're different.
+  </div>
+</div>
+
+<script src="../data/oddoneout.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let difficulty = "easy";
+  let playerCount = 4;
+  let deck = null;
+  let currentPlayer = 1;
+  let oddPlayerIndex = 1;
+  let currentPair = null;
+
+  function rebuildDeck(){
+    deck = createDeck(ODDONEOUT_DATA[difficulty]);
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+  wirePillbar(document.getElementById('playerBar'), 'players', v => { playerCount = parseInt(v); resetRound(); }, '4');
+
+  const hiddenCard = document.getElementById('hiddenCard');
+  const revealCard = document.getElementById('revealCard');
+  const doneBtn = document.getElementById('doneBtn');
+  const turnStatus = document.getElementById('turnStatus');
+
+  function resetRound(){
+    currentPlayer = 1;
+    oddPlayerIndex = 1 + Math.floor(Math.random() * playerCount);
+    currentPair = deck.next();
+    updateStatus();
+    hiddenCard.style.display = 'block';
+    revealCard.style.display = 'none';
+    doneBtn.style.display = 'none';
+  }
+
+  function updateStatus(){
+    if(currentPlayer > playerCount){
+      turnStatus.textContent = `Everyone's seen their word. Discuss, then vote!`;
+      hiddenCard.style.display = 'none';
+      revealCard.style.display = 'none';
+      doneBtn.style.display = 'none';
+      return;
+    }
+    turnStatus.textContent = `Player ${currentPlayer} of ${playerCount} — tap to see your word`;
+  }
+
+  function showWord(){
+    const isOdd = currentPlayer === oddPlayerIndex;
+    document.getElementById('revealWord').textContent = isOdd ? currentPair[1] : currentPair[0];
+    hiddenCard.style.display = 'none';
+    revealCard.style.display = 'flex';
+    doneBtn.style.display = 'block';
+  }
+
+  hiddenCard.addEventListener('click', showWord);
+
+  doneBtn.addEventListener('click', () => {
+    currentPlayer++;
+    revealCard.style.display = 'none';
+    doneBtn.style.display = 'none';
+    hiddenCard.style.display = 'block';
+    updateStatus();
+  });
+
+  document.getElementById('newRoundBtn').addEventListener('click', resetRound);
+
+  rebuildDeck();
+  resetRound();
+</script>
+</body>
+</html>

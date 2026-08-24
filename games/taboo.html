@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taboo — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">Taboo</span>
+  </div>
+
+  <h1 class="title">Taboo</h1>
+  <p class="deck-sub">Describe the top word to your team without saying it or any of the five words below it. Skip if you get stuck.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="hidden-card" id="hiddenCard">
+    Tap to reveal a card — only the describer should look
+  </div>
+
+  <div class="reveal-card" id="revealCard" style="display:none; padding:28px 24px;">
+    <div class="reveal-eyebrow">describe this</div>
+    <div class="reveal-word" id="revealWord" style="margin-bottom:14px;">word</div>
+    <div id="bannedList" style="display:flex; flex-direction:column; gap:6px; width:100%; z-index:1;"></div>
+  </div>
+
+  <div class="timer-bar-track"><div class="timer-bar-fill" id="barFill"></div></div>
+  <div class="timer-display" id="timerNum">60</div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="nextBtn">New Card / Skip</button>
+  </div>
+  <div class="btn-row" style="margin-top:10px;">
+    <button class="btn btn-ghost" id="startTimerBtn">Start Timer</button>
+    <button class="btn btn-ghost" id="hideBtn">Hide Card</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/taboo.js"></script>
+<script src="../js/common.js"></script>
+<style>
+  .banned-word{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px;
+    color:var(--accent-2);
+    background:rgba(255,107,107,0.1);
+    border:1px solid rgba(255,107,107,0.3);
+    padding:6px 10px;
+    border-radius:8px;
+  }
+</style>
+<script>
+  let difficulty = "easy";
+  let deck = null;
+
+  function rebuildDeck(){
+    deck = createDeck(TABOO_DATA[difficulty]);
+    document.getElementById('poolNote').textContent = `${TABOO_DATA[difficulty].length} cards in this pool`;
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+
+  const hiddenCard = document.getElementById('hiddenCard');
+  const revealCard = document.getElementById('revealCard');
+
+  function showCard(){
+    const entry = deck.next();
+    document.getElementById('revealWord').textContent = entry.word;
+    const list = document.getElementById('bannedList');
+    list.innerHTML = entry.banned.map(b => `<div class="banned-word">${b}</div>`).join('');
+    hiddenCard.style.display = 'none';
+    revealCard.style.display = 'flex';
+  }
+
+  function hideCard(){
+    hiddenCard.style.display = 'block';
+    revealCard.style.display = 'none';
+  }
+
+  hiddenCard.addEventListener('click', showCard);
+  document.getElementById('nextBtn').addEventListener('click', showCard);
+  document.getElementById('hideBtn').addEventListener('click', hideCard);
+
+  const timer = createTimer({
+    seconds: 60,
+    displayEl: document.getElementById('timerNum'),
+    barEl: document.getElementById('barFill'),
+    onDone: () => { hideCard(); }
+  });
+
+  document.getElementById('startTimerBtn').addEventListener('click', function(){
+    if(timer.isRunning()){
+      timer.stop();
+      this.textContent = 'Start Timer';
+    } else {
+      timer.start();
+      this.textContent = 'Stop Timer';
+    }
+  });
+
+  rebuildDeck();
+</script>
+</body>
+</html>

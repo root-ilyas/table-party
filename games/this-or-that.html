@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This or That — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">This or That</span>
+  </div>
+
+  <h1 class="title">This or That</h1>
+  <p class="deck-sub">Show it, everyone shouts their pick at the same time. See who's predictable and who's not. Tap Next fast for rapid-fire mode.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="panel" style="margin-bottom:22px; padding:0; overflow:hidden;">
+    <div style="display:flex;">
+      <div id="optA" style="flex:1; padding:36px 16px; text-align:center; font-weight:700; font-size:18px; border-right:1px solid var(--line); cursor:pointer;">This</div>
+      <div id="optB" style="flex:1; padding:36px 16px; text-align:center; font-weight:700; font-size:18px; cursor:pointer;">That</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="nextBtn">Next</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/thisorthat.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let difficulty = "easy";
+  let deck = null;
+
+  function rebuildDeck(){
+    deck = createDeck(THISORTHAT_DATA[difficulty]);
+    document.getElementById('poolNote').textContent = `${THISORTHAT_DATA[difficulty].length} pairs in this pool`;
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+
+  function showNext(){
+    const pair = deck.next();
+    document.getElementById('optA').textContent = pair[0];
+    document.getElementById('optB').textContent = pair[1];
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', showNext);
+  document.getElementById('optA').addEventListener('click', showNext);
+  document.getElementById('optB').addEventListener('click', showNext);
+
+  rebuildDeck();
+  showNext();
+</script>
+</body>
+</html>

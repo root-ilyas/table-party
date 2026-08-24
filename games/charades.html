@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charades — Table Party</title>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <a href="../index.html" class="back-link">← All games</a>
+    <span class="game-tag">Charades</span>
+  </div>
+
+  <h1 class="title">Charades</h1>
+  <p class="deck-sub">Pass the phone to the actor only. They tap reveal, act it out silently, everyone else guesses before time's up.</p>
+
+  <div class="field-label">Difficulty</div>
+  <div class="pillbar" id="diffBar">
+    <button class="pill active" data-diff="easy">Easy</button>
+    <button class="pill" data-diff="medium">Medium</button>
+    <button class="pill" data-diff="hard">Hard</button>
+  </div>
+
+  <div class="field-label">Category</div>
+  <div class="pillbar" id="catBar">
+    <button class="pill active" data-cat="mixed">Mixed</button>
+    <button class="pill" data-cat="action">Actions</button>
+    <button class="pill" data-cat="animal">Animals</button>
+    <button class="pill" data-cat="thing">Objects</button>
+    <button class="pill" data-cat="movie_or_show">Movies/Shows</button>
+  </div>
+
+  <div class="hidden-card" id="hiddenCard">
+    Tap to reveal a word — only the actor should look
+  </div>
+
+  <div class="reveal-card" id="revealCard" style="display:none;">
+    <div class="reveal-eyebrow" id="revealCat">category</div>
+    <div class="reveal-word" id="revealWord">word</div>
+    <div class="reveal-sub">Act it out. No talking, no spelling.</div>
+  </div>
+
+  <div class="timer-bar-track"><div class="timer-bar-fill" id="barFill"></div></div>
+  <div class="timer-display" id="timerNum">60</div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary btn-block" id="nextBtn">New Word</button>
+  </div>
+  <div class="btn-row" style="margin-top:10px;">
+    <button class="btn btn-ghost" id="startTimerBtn">Start Timer</button>
+    <button class="btn btn-ghost" id="hideBtn">Hide Word</button>
+  </div>
+
+  <div class="footer-note" id="poolNote"></div>
+</div>
+
+<script src="../data/charades.js"></script>
+<script src="../js/common.js"></script>
+<script>
+  let difficulty = "easy";
+  let category = "mixed";
+  let deck = null;
+  let currentEntry = null;
+
+  function poolFor(diff, cat){
+    const bank = CHARADES_DATA[diff];
+    if(cat === "mixed"){
+      const all = [];
+      Object.keys(bank).forEach(k => bank[k].forEach(w => all.push({word:w, cat:k})));
+      return all;
+    }
+    return (bank[cat] || []).map(w => ({word:w, cat}));
+  }
+
+  function rebuildDeck(){
+    const pool = poolFor(difficulty, category);
+    deck = createDeck(pool);
+    document.getElementById('poolNote').textContent = `${pool.length} words in this pool — reshuffles once all are used`;
+  }
+
+  wirePillbar(document.getElementById('diffBar'), 'diff', v => { difficulty = v; rebuildDeck(); }, 'easy');
+  wirePillbar(document.getElementById('catBar'), 'cat', v => { category = v; rebuildDeck(); }, 'mixed');
+
+  const hiddenCard = document.getElementById('hiddenCard');
+  const revealCard = document.getElementById('revealCard');
+
+  function showWord(){
+    currentEntry = deck.next();
+    document.getElementById('revealCat').textContent = currentEntry.cat.replace('_',' / ');
+    document.getElementById('revealWord').textContent = currentEntry.word;
+    hiddenCard.style.display = 'none';
+    revealCard.style.display = 'flex';
+  }
+
+  function hideWord(){
+    hiddenCard.style.display = 'block';
+    revealCard.style.display = 'none';
+  }
+
+  hiddenCard.addEventListener('click', showWord);
+  document.getElementById('nextBtn').addEventListener('click', showWord);
+  document.getElementById('hideBtn').addEventListener('click', hideWord);
+
+  const timer = createTimer({
+    seconds: 60,
+    displayEl: document.getElementById('timerNum'),
+    barEl: document.getElementById('barFill'),
+    onDone: () => { hideWord(); }
+  });
+
+  document.getElementById('startTimerBtn').addEventListener('click', function(){
+    if(timer.isRunning()){
+      timer.stop();
+      this.textContent = 'Start Timer';
+    } else {
+      timer.start();
+      this.textContent = 'Stop Timer';
+    }
+  });
+
+  rebuildDeck();
+</script>
+</body>
+</html>
