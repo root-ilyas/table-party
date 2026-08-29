@@ -14,7 +14,22 @@ const TABOO_DATA = {
     {word:"Camera", banned:["photo","picture","lens","click","phone"]},
     {word:"Library", banned:["book","quiet","shelf","read","borrow"]},
     {word:"Garden", banned:["flower","plant","grow","soil","water"]},
-    {word:"Kitchen", banned:["cook","food","stove","recipe","house"]}
+    {word:"Kitchen", banned:["cook","food","stove","recipe","house"]},
+    {word:"Umbrella", banned:["rain","open","cover","handle","wet"]},
+    {word:"Bicycle", banned:["wheel","pedal","ride","seat","road"]},
+    {word:"Mountain", banned:["climb","high","rock","snow","hill"]},
+    {word:"Farmer", banned:["field","crop","animal","farm","harvest"]},
+    {word:"Teacher", banned:["school","class","student","lesson","board"]},
+    {word:"River", banned:["water","flow","bank","fish","boat"]},
+    {word:"Bakery", banned:["bread","cake","oven","flour","shop"]},
+    {word:"Hospital", banned:["doctor","sick","nurse","bed","medicine"]},
+    {word:"Playground", banned:["swing","slide","kids","park","fun"]},
+    {word:"Suitcase", banned:["travel","pack","clothes","bag","trip"]},
+    {word:"Toothbrush", banned:["teeth","brush","clean","paste","mouth"]},
+    {word:"Sunflower", banned:["yellow","seed","petal","sun","garden"]},
+    {word:"Firefighter", banned:["fire","truck","hose","rescue","hero"]},
+    {word:"Snowman", banned:["snow","cold","winter","carrot","build"]},
+    {word:"Guitar", banned:["string","music","play","chord","band"]}
   ],
   medium: [
     {word:"Interview", banned:["job","question","resume","candidate","hire"]},
@@ -31,7 +46,22 @@ const TABOO_DATA = {
     {word:"Apology", banned:["sorry","forgive","mistake","wrong","regret"]},
     {word:"Investment", banned:["money","stock","return","risk","fund"]},
     {word:"Anniversary", banned:["celebrate","married","year","date","couple"]},
-    {word:"Résumé", banned:["job","experience","skills","work","apply"]}
+    {word:"Résumé", banned:["job","experience","skills","work","apply"]},
+    {word:"Overtime", banned:["work","extra","hours","pay","late"]},
+    {word:"Discount", banned:["price","sale","off","cheap","offer"]},
+    {word:"Roommate", banned:["share","house","rent","live","apartment"]},
+    {word:"Curfew", banned:["time","home","parent","rule","night"]},
+    {word:"Allowance", banned:["money","weekly","parent","spend","child"]},
+    {word:"Babysitter", banned:["kid","watch","parent","care","house"]},
+    {word:"Reunion", banned:["family","meet","years","gather","old"]},
+    {word:"Prescription", banned:["doctor","medicine","pharmacy","pill","drug"]},
+    {word:"Warranty", banned:["broken","repair","replace","product","guarantee"]},
+    {word:"Commute", banned:["work","travel","daily","bus","drive"]},
+    {word:"Landlord", banned:["rent","house","tenant","owner","apartment"]},
+    {word:"Referral", banned:["recommend","friend","job","doctor","suggest"]},
+    {word:"Itinerary", banned:["trip","plan","schedule","travel","list"]},
+    {word:"Quarantine", banned:["sick","isolate","home","virus","stay"]},
+    {word:"Voicemail", banned:["message","phone","call","leave","missed"]}
   ],
   hard: [
     {word:"Bureaucracy", banned:["government","paperwork","slow","office","rules"]},
@@ -48,6 +78,11 @@ const TABOO_DATA = {
     {word:"Whistleblower", banned:["secret","expose","report","leak","truth"]},
     {word:"Monopoly", banned:["business","control","market","company","competition"]},
     {word:"Propaganda", banned:["media","message","government","influence","spread"]},
-    {word:"Consensus", banned:["agree","group","decision","opinion","together"]}
+    {word:"Consensus", banned:["agree","group","decision","opinion","together"]},
+    {word:"Litigation", banned:["court","lawyer","sue","case","legal"]},
+    {word:"Ambiguity", banned:["unclear","meaning","confusing","vague","interpret"]},
+    {word:"Precedent", banned:["past","example","before","case","future"]},
+    {word:"Coalition", banned:["group","together","parties","alliance","join"]},
+    {word:"Deficit", banned:["money","lack","budget","spend","shortage"]}
   ]
 };

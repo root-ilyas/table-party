@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Taboo — Table Party</title>
 <link rel="stylesheet" href="../css/base.css">
 </head>
@@ -73,14 +73,27 @@
 
   const hiddenCard = document.getElementById('hiddenCard');
   const revealCard = document.getElementById('revealCard');
+  const startTimerBtn = document.getElementById('startTimerBtn');
+  let currentEntry = null;
 
-  function showCard(){
-    const entry = deck.next();
-    document.getElementById('revealWord').textContent = entry.word;
+  function displayCurrent(){
+    if(!currentEntry) return;
+    document.getElementById('revealWord').textContent = currentEntry.word;
     const list = document.getElementById('bannedList');
-    list.innerHTML = entry.banned.map(b => `<div class="banned-word">${b}</div>`).join('');
+    list.innerHTML = currentEntry.banned.map(b => `<div class="banned-word">${b}</div>`).join('');
     hiddenCard.style.display = 'none';
     revealCard.style.display = 'flex';
+  }
+
+  function nextCard(){
+    currentEntry = deck.next();
+    displayCurrent();
+    if(timer.isRunning()){
+      timer.restart();
+    } else {
+      timer.reset();
+      startTimerBtn.textContent = 'Start Timer';
+    }
   }
 
   function hideCard(){
@@ -88,8 +101,14 @@
     revealCard.style.display = 'none';
   }
 
-  hiddenCard.addEventListener('click', showCard);
-  document.getElementById('nextBtn').addEventListener('click', showCard);
+  hiddenCard.addEventListener('click', () => {
+    if(currentEntry){
+      displayCurrent();
+    } else {
+      nextCard();
+    }
+  });
+  document.getElementById('nextBtn').addEventListener('click', nextCard);
   document.getElementById('hideBtn').addEventListener('click', hideCard);
 
   const timer = createTimer({
@@ -99,7 +118,7 @@
     onDone: () => { hideCard(); }
   });
 
-  document.getElementById('startTimerBtn').addEventListener('click', function(){
+  startTimerBtn.addEventListener('click', function(){
     if(timer.isRunning()){
       timer.stop();
       this.textContent = 'Start Timer';

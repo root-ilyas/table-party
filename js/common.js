@@ -62,6 +62,20 @@ function createTimer({ seconds, displayEl, barEl, onTick, onDone }){
         }
       }, 1000);
     },
+    // Restart from full duration, running immediately (used on "New Word")
+    restart(){
+      this.stop();
+      remaining = seconds;
+      render();
+      interval = setInterval(() => {
+        remaining--;
+        render();
+        if(remaining <= 0){
+          this.stop();
+          if(onDone) onDone();
+        }
+      }, 1000);
+    },
     stop(){
       if(interval) clearInterval(interval);
       interval = null;
